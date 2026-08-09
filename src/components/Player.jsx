@@ -1,44 +1,56 @@
-import { useState } from "react";
+import { useState } from 'react';
+import { motion } from 'framer-motion';
 
-export default function Player({
-  initialName,
-  symbol,
-  isActive,
-  onChangeName,
-}) {
-  //state is used here for updating the value of playerName & for edit button.
+export default function Player({ initialName, symbol, isActive, onChangeName }) {
   const [playerName, setPlayerName] = useState(initialName);
   const [isEditing, setIsEditing] = useState(false);
-  //this function enables us to edit
+
   function handleEditClick() {
     setIsEditing((editing) => !editing);
     if (isEditing) {
       onChangeName(symbol, playerName);
     }
   }
-  //this functions tracks the input/ which mainly allows us to update any input values
+
   function handleChange(event) {
     setPlayerName(event.target.value);
   }
 
   return (
-    <li className={isActive ? "active" : undefined}>
-      <span className="player">
-        {/* conditional rendering */}
+    <motion.div
+      className={`player-card${isActive ? ' active' : ''}`}
+      animate={isActive ? {
+        borderColor: symbol === 'X' ? 'rgba(124, 58, 237, 0.6)' : 'rgba(6, 182, 212, 0.6)',
+      } : {
+        borderColor: 'rgba(255, 255, 255, 0)',
+      }}
+      transition={{ duration: 0.3 }}
+    >
+      <span className={`player-symbol-badge symbol-${symbol.toLowerCase()}`}>
+        {symbol}
+      </span>
+      <div className="player-info">
         {!isEditing ? (
-          <span className="player-name">{playerName}</span>
+          <span className="player-name-display">{playerName}</span>
         ) : (
-          //the playerName we got must be assigned to the value, onCHange function tracks the changes
           <input
+            className="player-name-input"
             type="text"
             required
             value={playerName}
             onChange={handleChange}
+            autoFocus
           />
         )}
-        <span className="player-symbol">{symbol}</span>
-      </span>
-      <button onClick={handleEditClick}>{isEditing ? "Save" : "Edit"}</button>
-    </li>
+      </div>
+      <motion.button
+        className="player-edit-btn"
+        onClick={handleEditClick}
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.9 }}
+      >
+        {isEditing ? 'Save' : 'Edit'}
+      </motion.button>
+    </motion.div>
   );
 }

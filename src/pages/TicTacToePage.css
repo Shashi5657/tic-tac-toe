@@ -1,0 +1,335 @@
+/* =============================================
+   TIC-TAC-TOE PAGE STYLES
+   ============================================= */
+
+.ttt-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1.5rem 3rem;
+  min-height: calc(100vh - 60px);
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Game Container ---- */
+.ttt-container {
+  width: 100%;
+  max-width: 540px;
+  padding: 2rem;
+  position: relative;
+}
+
+/* ---- Players Bar ---- */
+.ttt-players {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.ttt-vs {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  flex-shrink: 0;
+}
+
+/* ---- Player Component ---- */
+.ttt-players .player-card {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1.5px solid transparent;
+  transition: all 0.3s ease;
+  min-width: 0;
+}
+
+.ttt-players .player-card.active {
+  border-color: var(--purple);
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.2), inset 0 0 20px rgba(124, 58, 237, 0.05);
+}
+
+.player-symbol-badge {
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.player-symbol-badge.symbol-x {
+  background: rgba(124, 58, 237, 0.15);
+  color: var(--purple-light);
+}
+
+.player-symbol-badge.symbol-o {
+  background: rgba(6, 182, 212, 0.15);
+  color: var(--cyan-light);
+}
+
+.player-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.player-name-display {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player-name-input {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  width: 100%;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  border: 1px solid var(--purple);
+  background: rgba(124, 58, 237, 0.1);
+  color: var(--text-primary);
+  outline: none;
+}
+
+.player-edit-btn {
+  font-size: 0.7rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.player-edit-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ---- Board Wrapper ---- */
+.ttt-board-wrapper {
+  position: relative;
+}
+
+/* ---- Game Board ---- */
+.ttt-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  padding: 0.6rem;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.ttt-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  color: transparent;
+}
+
+.ttt-cell:not(:disabled):not(.ttt-cell-filled):hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: scale(1.03);
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.1);
+}
+
+.ttt-cell:not(:disabled):not(.ttt-cell-filled):active {
+  transform: scale(0.97);
+}
+
+.ttt-cell:disabled {
+  cursor: default;
+}
+
+.ttt-cell-filled {
+  cursor: default;
+}
+
+.ttt-cell .cell-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ttt-cell .cell-symbol.symbol-x {
+  color: var(--purple-light);
+  text-shadow: 0 0 15px rgba(124, 58, 237, 0.4);
+}
+
+.ttt-cell .cell-symbol.symbol-o {
+  color: var(--cyan-light);
+  text-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+}
+
+.ttt-cell.ttt-cell-winning {
+  background: rgba(124, 58, 237, 0.15);
+  border-color: var(--purple);
+  box-shadow: 0 0 25px rgba(124, 58, 237, 0.3);
+}
+
+/* ---- Game Over Overlay ---- */
+.ttt-game-over {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(10, 10, 26, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: var(--radius-lg);
+  z-index: 10;
+  padding: 2rem;
+  text-align: center;
+}
+
+.ttt-game-over-icon {
+  font-size: 3rem;
+  margin-bottom: 0.75rem;
+}
+
+.ttt-game-over h2 {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.ttt-game-over h2.win-text {
+  background: linear-gradient(135deg, var(--purple-light), var(--cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.ttt-game-over h2.draw-text {
+  color: var(--text-secondary);
+}
+
+.ttt-game-over .winner-name {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.ttt-game-over-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ---- Log Section ---- */
+.ttt-log-wrapper {
+  width: 100%;
+  max-width: 540px;
+  margin-top: 1.5rem;
+}
+
+.ttt-log {
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-glass);
+  border: 1px solid var(--bg-glass-border);
+}
+
+.ttt-log-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.6rem;
+}
+
+.ttt-log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.ttt-log-entry {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  padding: 0.35rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+}
+
+.ttt-log-entry strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.ttt-log-empty {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 0.5rem;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 640px) {
+  .ttt-page {
+    padding: 1rem 0.75rem 2rem;
+  }
+
+  .ttt-container {
+    padding: 1.25rem;
+  }
+
+  .ttt-players {
+    gap: 0.5rem;
+  }
+
+  .ttt-players .player-card {
+    padding: 0.5rem 0.6rem;
+  }
+
+  .player-name-display,
+  .player-name-input {
+    font-size: 0.75rem;
+  }
+
+  .ttt-vs {
+    font-size: 0.7rem;
+  }
+
+  .ttt-board {
+    gap: 0.4rem;
+    padding: 0.4rem;
+  }
+}

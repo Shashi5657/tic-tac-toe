@@ -1,0 +1,154 @@
+.home-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 2rem 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Hero ---- */
+.hero {
+  text-align: center;
+  padding: 5rem 1rem 3rem;
+  position: relative;
+  max-width: 700px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1.2rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  border: 1px solid var(--bg-glass-border);
+  margin-bottom: 1.75rem;
+  letter-spacing: 0.02em;
+}
+
+.hero-badge-icon {
+  font-size: 0.95rem;
+}
+
+.hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.hero-title .gradient-text {
+  background: linear-gradient(135deg, var(--purple-light), var(--cyan), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% 200%;
+  animation: gradient-shift 6s ease infinite;
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: var(--text-secondary);
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Hero Floating Elements */
+.hero-decoration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-float {
+  position: absolute;
+  opacity: 0.15;
+  font-size: 1.5rem;
+  color: var(--purple-light);
+}
+
+.hero-float-1 {
+  top: 15%;
+  left: 5%;
+  color: var(--purple-light);
+}
+
+.hero-float-2 {
+  top: 30%;
+  right: 3%;
+  color: var(--cyan);
+  font-size: 1.2rem;
+}
+
+.hero-float-3 {
+  bottom: 20%;
+  left: 15%;
+  color: var(--pink);
+  font-size: 1.8rem;
+}
+
+/* ---- Games Section ---- */
+.games-section {
+  width: 100%;
+  max-width: 1100px;
+  padding: 1rem 0 3rem;
+}
+
+.games-heading {
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 2rem;
+}
+
+.games-grid {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ---- Footer ---- */
+.home-footer {
+  margin-top: auto;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.home-footer p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 640px) {
+  .home-page {
+    padding: 1rem;
+  }
+
+  .hero {
+    padding: 3rem 0.5rem 2rem;
+  }
+
+  .games-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-float {
+    display: none;
+  }
+}
