@@ -49,5 +49,5 @@ Then open <http://localhost:5173>.
 ---
 
 <p align="center">
-  More of my work: <a href="https://shashis-portfolio.netlify.app">Portfolio</a> · <a href="https://github.com/Shashi5657/clausewise">ClauseWise</a>
+  More of my work: <a href="https://shashis-portfolio.netlify.app">Portfolio</a> · <a href="https://github.com/Shashi5657/policypadho">PolicyPadho</a>
 </p>
